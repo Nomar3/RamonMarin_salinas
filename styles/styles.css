@@ -1,0 +1,546 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;/* con esto todos los div se quedan cuadraditos segun sus secciones, importante ponerlo aqui para que aplique todo */
+}
+
+body {
+    background-color: #F1F8E9; 
+    font-family: 'Open Sans', sans-serif;
+    overflow: hidden; /* para que no salgan partes de los div por fuera del navegador*/
+    height: 100vh;/*hacemos que el body ocupe toda la pantalla porque he metido todas las partes visibles en esta seccion*/
+    width: 100vw;
+}
+
+h1, h2, h3 { /*asi aplico el estilo por defecto a todos los textos*/
+    font-family: 'Montserrat', sans-serif;
+}
+
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/* 01 HEADER (30vh)*/
+.cabecera {
+    height: 30vh;
+    width: 100vw;
+
+
+    /*esto es el fondo con imagen y degradado verde por encima con transparencia*/
+    background: linear-gradient(rgba(220, 237, 200, 0.8), rgba(220, 237, 200, 0.8)), url('../resources/area.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 5vw;
+}
+.titulo-principal{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-content: center;
+    gap: 1vh; /* Espacio entre títulos */
+}
+
+.titulo-principal h1 {
+    color: #2E7D32;
+    font-size: 5vh; /* Tamaño relativo a la altura */
+    text-transform: uppercase;
+}
+
+.titulo-principal h2 {
+    color: #558B2F;
+    font-size: 3vh;
+}
+
+.logotipo img {
+    height: 25vh;
+    width: 25vh; 
+    object-fit: cover;
+}
+
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/* 02 BODY COMPLETO (60vh) */
+.cuerpo-web {
+    height: 60vh;
+    width: 100vw;
+    display: flex; /* Pone el menú al lado del contenido */
+}
+
+
+/* -------- Columna Izq - Nav (20 vw)*/
+.barra-navegacion {
+    width: 20vw;
+    height: 100%; /*coge el 100% del alto de su seccion padre-> cuerpo-web*/
+    background-color: #CFD8DC;
+    border-right: 0.5vw solid #263238;
+    
+    display: flex;/*esto de abajo para alinear bien enlaces*/
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    gap: 5vh; /* espacio entre enlaces */
+}
+/* --------------------enlaces del menu*/
+.barra-navegacion a {
+    
+    color: #37474F;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2vh; 
+    
+    height: 10vh;
+    
+    text-align: center;
+    align-content: center;
+    
+    padding: 1vh 2vw;
+    border: 1px solid #B0BEC5;
+    background-color: rgb(173, 190, 184);
+    border-radius: 1vh; /* Bordes redondeados */
+}
+/*---------------------hover del nav*/
+.barra-navegacion a:hover {
+    color: #2E7D32;
+    background-color: #fff; 
+    transform: scale(1.1); /*esto hace que se ponga un poco más grande al pasar el raton*/
+}
+
+
+
+/*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*/
+/*--------------------- pagina index*/
+
+/* ----- contenedor principal (80 vw)*/
+
+.contenido-derecha {
+    width: 80vw;
+    height: 60vh;
+    background-color: #ECEFF1;
+    
+    display: flex;
+    flex-direction: column;
+    
+    
+    overflow: scroll;/*para que baje pero entre las secciones*/
+}
+
+
+/* filas de la derecha del index: Son las q contienen la imagen y el texto*/
+.item-contenido {
+    height: 30vh; 
+    
+    border-bottom: 1px solid #CFD8DC; /* ponemos una linea debajo solo*/
+    
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 4vw;
+    gap: 3vw;
+}
+
+/* esta clase es para invertir la organización de la clase anterior, se usan las dos a la vez en la llamada*/
+.invertido {
+    flex-direction: row-reverse; /* esto es lo que le da la vuelta a la organización*/
+    text-align: right; 
+    justify-content: flex-start; /* esto hay que ponerlo de nuevo aqui o no funciona */
+}
+
+
+/*el div de la imagen solo necesito tocar la imagen en si*/
+.caja-imagen> img {
+    height: 25vh;
+    width: 30vh;
+    background-color: #fff;
+    border-radius: 1vh;
+    border: 0.3vh solid #455A64;
+    object-fit: cover; /* esto hace que la imagen cubra todo el div*/
+    
+}
+
+
+.caja-texto {
+    
+    flex: 1; /*con esto hace que el div ocupe todo el espacio que pueda dentro del div que lo contiene*/
+    
+    height: 23vh; 
+    background-color: #FFFFFF;
+
+    border: 1px solid #B0BEC5;
+    border-radius: 1vh;
+    padding: 1.5vh 2vw;
+    
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+}
+
+.caja-texto h2 {
+    color: #00897B;
+    font-size: 2.8vh;
+    margin-bottom: 1vh;
+    border-bottom: 1px solid #E0F2F1;
+    padding-bottom: 0.5vh;
+}
+
+.caja-texto h3 {
+    color: #546E7A;
+    font-size: 2vh;
+}
+
+
+/*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*/
+/*--------------------- pagina de patrimonio*/
+
+/* ----- contenedor principal (80 vw)*/
+.contenido-patrimonio-columna {
+    width: 80vw;
+    height: 100%; /* 60vh */
+    background-color: #ECEFF1;
+    
+    overflow: scroll;
+
+    display: flex;
+    flex-direction: column; 
+    padding: 3vh 3vw; 
+    gap: 4vh; /* Espacio entre las tarjetas */
+    justify-content: space-around;
+}
+
+.titulo-patrimonio {
+    color: #0D47A1;
+    font-size: 3.5vh;
+    text-align: center;
+    border-bottom: 2px solid #BBDEFB;
+    padding-bottom: 1vh;
+    margin-bottom: 1vh;
+}
+
+.tarjeta-patrimonio-columna {
+    flex: 1; /* Ocupa el espacio disponible */
+    height: 40vh; 
+    
+    display: flex;
+    flex-direction: row; 
+    
+    background-color: #FFFFFF;
+    border: 1px solid #CFD8DC;
+    border-radius: 1vh;
+}
+
+.tarjeta-patrimonio-columna:hover {
+    transform: scale(1.05);
+    box-shadow: #263238 0vh 1vh 2vh; /* Hace una sombra debajo del div*/
+}
+
+/* ----- imagen de patrimonio*/
+.imagen-patrimonio-columna {
+    
+    width: 30%; 
+    height: 30vh;;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E3F2FD;
+    border-right: 1px solid #BBDEFB;
+}
+
+.imagen-patrimonio-columna> img {
+    height: 30vh;
+    width: 30vh;
+    object-fit: cover;
+    border: 0.5vh solid #90CAF9;
+}
+
+/* ------ texto de patrimonio */
+.texto-patrimonio-columna {
+    flex: 1; /* asi texto ocupa el resto del espacio */
+    padding: 2vh 3vw; 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.texto-patrimonio-columna h2 {
+    color: #1565C0;
+    font-size: 2.8vh;
+    margin-bottom: 1vh;
+    border-bottom: #546E7A 1px solid;
+}
+
+.texto-patrimonio-columna p {
+    color: #455A64;
+    font-size: 1.8vh;
+    line-height: 1.4;
+}
+
+/*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*/
+/*--------------------- pagina de sobre nosotros */
+
+
+/*---------------------------contenedor principal */
+.contenido-sobre-nosotros {
+    width: 80vw;
+    height: 100%; /* 60vh */
+    background-color: #ECEFF1;
+    
+    display: flex;
+    flex-direction: column; 
+    overflow: scroll;
+}
+
+
+.titulo-sobre-nosotros {
+    color: #4A148C;
+    font-size: 3.5vh; 
+    text-align: left;
+    margin: 2vh; 
+}
+
+/* -------- contenedor de imagen con texto*/
+.intro-container {
+    display: flex;
+    padding:1vw;
+
+    flex-direction: row;
+    gap: 1vw;
+    height: 80%; /* 80% de bloque-introduccion */
+}
+
+.imagen-intro {
+    width: 35%; 
+    overflow: hidden;
+    border-radius: 1vh;
+}
+
+.imagen-intro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.texto-intro {
+    width: 65%; /*ancho que ocupa en la seccion arriba del mapa*/
+    height: 80%;;
+    padding: 1vh;
+    font-size: 2.8vh;
+    color: #455A64;
+    line-height: 1.6;
+}
+
+.texto-intro p {
+    margin-bottom: 2vh;
+}
+
+/* ------ Mapa  */
+.mapa {
+    background-color: #FFFFFF;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid #CFD8DC;
+    border-radius: 1vh;
+    padding: 1vh;
+}
+.mapa >iframe {
+    height: 60vh;
+}
+
+.mapa h2 {
+    color: #6A1B9A;
+    font-size: 2.5vh;
+    margin-bottom: 1vh;
+    text-align: center;
+}
+
+
+/*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*/
+/*--------------------- pagina de contacto*/
+
+/* ----- contenedor principal*/
+.contenido-contacto {
+    width: 80vw;
+    height: 100%; /* 60vh */
+    background-color: #ECEFF1;
+    
+    display: flex;
+    flex-direction: row;
+}
+
+/* --------- formulario (60vw) ------------*/
+.seccion-formulario {
+    width: 60vw;
+    height: 60vh; 
+    background-color: #FFFFFF;
+
+    border: 1px solid #CFD8DC;
+    border-radius: 1vh;
+    padding: 3vh 2vw; 
+    
+    overflow: scroll; 
+}
+
+
+.titulo-contacto {
+    color: #388E3C; 
+    font-size: 3vh;
+    margin-bottom: 2vh;
+    border-bottom: 2px solid #E8F5E9; /*esto le pone una linea debajo del texto*/
+    padding-bottom: 1vh;
+}
+
+/* --- secciones del formulario excepto el radio */
+.formulario >label {
+    display: block; /* transformo los label en bloque */
+    font-weight: bold;
+    color: #4CAF50;
+    margin-top: 1.5vh;
+    font-size: 1.8vh;
+}
+
+/* -----radio - motivo de contacto*/
+.campo-radio {
+    font-weight: bold;
+    color: #4CAF50;
+    margin-top: 1.8vh;
+    font-size: 1.8vh;
+}
+
+
+/* ------ boton de enviar*/
+.boton-enviar {
+    display: block;
+    width: 100%;
+    padding: 1.5vh;
+    margin-top: 3vh;
+
+    background-color: #4CAF50;
+    color: white;
+    
+    border: none;
+    border-radius: 0.5vh;
+    font-size: 2vh;
+    font-weight: bold;
+}
+
+.boton-enviar:hover {
+    background-color: #4f44c8;
+}
+
+/* ---------------- imagen lateral formulario ( 20vw) */
+.seccion-imagen-contacto {
+    width: 20vw;
+    height: 60vh;
+
+    overflow: hidden;
+}
+
+.seccion-imagen-contacto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*/
+/*--------------------- pagina de horario*/
+
+/* contenedor principal de horarios(80vw,60vh)*/
+.contenido-horarios {
+    width: 80vw;
+    height: 100%; /* 60vh */
+    background-color: #ECEFF1;
+    
+    display: flex;
+    flex-direction: column; 
+    overflow: hidden;/*en esta pagina no quiero que sobresalga*/
+    padding: 3vh 3vw;
+    align-items: center;
+}
+
+.titulo-horarios {
+    color: #004D40;
+    font-size: 3.5vh;
+    margin-bottom: 4vh;
+    border-bottom: #37474F 2px solid;
+}
+
+/* ------- la tabla en si*/
+.tabla-salinas {
+    width: 75vw;
+    height: 43vh;
+    border-collapse: collapse; /* con esto se qita el espacio entre las celdas */
+    background-color: #F1F8E9;
+}
+
+/* encabezados de la tabla */
+.tabla-salinas thead {
+    background-color: #A5D6A7; 
+    color: #004D40;
+}
+
+th {
+    background-color: #A5D6A7; 
+    color: #004D40;
+    border: 1px solid #B2DFDB;
+    padding: 1.5vh;
+    text-align: center;
+    font-size: 2.5vh;
+}
+.tabla-salinas td {
+    border: 1px solid #B2DFDB;
+    padding: 1.5vh;
+    text-align: center;
+    font-size: 2.5vh;
+    color: #455A64;
+}
+
+.columna-especial {
+    background-color: #B2DFDB;
+    color: #004D40;
+    font-weight: bold;
+}
+
+
+
+
+
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------------------------------*/
+/*  03 footer (10vh) */
+.pie-pagina {
+    height: 10vh;
+    width: 100vw;
+    background-color: #2E7D32;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pie-pagina h3 {
+    color: #E8F5E9;
+    font-size: 2.2vh;
+    font-weight: 400;
+    padding: 4px;
+    border-top: #B0BEC5 1px solid;
+    border-bottom: #B0BEC5 1px solid;
+    letter-spacing: 0.2vw;
+}
